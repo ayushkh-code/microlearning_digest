@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Microlearning Email Feed</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --brand: #3345ba;
+      --brand-hover: #3b4fd6;
+      --accent-soft: #eef2ff;
+      --danger: #dc2626;
+      --shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 40px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .hero p.top {
+      margin: 0;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.2;
+    }
+    .hero p.sub {
+      margin: 0 auto;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 980px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .accent-panel {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, #ffffff 72%);
+    }
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .helper {
+      margin: 4px 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .input {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      outline: none;
+      background: #fff;
+    }
+    .input:focus {
+      border-color: var(--brand-hover);
+      box-shadow: 0 0 0 3px rgba(59, 79, 214, 0.12);
+    }
+    .group-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    @media (min-width: 640px) {
+      .group-grid.two { grid-template-columns: 1fr 1fr; }
+      .group-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+      .days-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .days-wrap {
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .days-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { background: var(--brand-hover); }
+    .btn-outline {
+      width: auto;
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+    .btn-accent {
+      background: var(--accent-soft);
+      color: #1e293b;
+      border: 1px solid #c7d2fe;
+      margin-right: 8px;
+    }
+    .error {
+      margin: 6px 0 0;
+      color: var(--danger);
+      font-size: 13px;
+    }
+    .preview-title {
+      margin: 0 0 2px;
+      font-size: 18px;
+    }
+    .preview-sub {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .digest-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .meta-badge {
+      display: inline-block;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      letter-spacing: 0.02em;
+      margin-left: 6px;
+    }
+    .big-idea {
+      border-left: 3px solid #6366f1;
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 8px 0 10px;
+      font-size: 13px;
+    }
+    .news-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .news-card h4 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+    .news-meta {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #64748b;
+    }
+    .news-line {
+      margin: 0 0 5px;
+      font-size: 13px;
+      color: #334155;
+      line-height: 1.45;
+    }
+    .news-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .go-deeper-link {
+      display: inline-block;
+      background: var(--brand);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 12px;
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+    .go-deeper-link:hover {
+      background: var(--brand-hover);
+    }
+    dl {
+      margin: 0;
+      font-size: 14px;
+    }
+    dt { font-weight: 700; margin-top: 6px; }
+    dd { margin: 1px 0 4px; color: #334155; }
+    .category-group {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .category-group-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .notice {
+      margin-top: 10px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e3a8a;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .btn-row .btn {
+      width: auto;
+      margin-top: 0;
+      padding: 10px 14px;
+    }
+    .btn[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <p class="top">Microlearning Email</p>
+      <h1>Daily microlearning, without the social media slop.</h1>
+      <p class="sub">Pick topics, set your reading time, and get concise learning emails on your schedule.</p>
+    </section>
+
+    <section class="grid">
+      <div id="leftPane"></div>
+      <section class="card" id="previewPane"></section>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "microlearning.preferences.v1";
+      const categorizedOptions = {
+        "News & Public Affairs": ["Business news", "Politics", "Tech news", "M&A", "CEOs", "Earnings", "Stock markets"],
+        "Science & Money": ["AI", "Economics", "Personal finance", "Science"]
+      };
+      const frequencies = ["Twice daily", "Daily", "Specific days", "Weekly"];
+      const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+      const readingTimes = ["5 minutes", "10 minutes", "15 minutes"];
+
+      const leftPane = document.getElementById("leftPane");
+      const previewPane = document.getElementById("previewPane");
+      const API_BASE_URL = "http://localhost:8787";
+      const topicLibrary = {
+        "Tech news": {
+          title: "Tech News",
+          bullets: [
+            {
+              headline: "Copilots are becoming workflow-native",
+              lines: [
+                "Teams embed assistants into docs, support, and analytics.",
+                "The focus is measurable output, not novelty."
+              ]
+            },
+            {
+              headline: "Security gates now decide rollout speed",
+              lines: [
+                "Enterprises demand governance before scaling access.",
+                "Data residency and auditability are key controls."
+              ]
+            },
+            {
+              headline: "Edge AI continues to grow",
+              lines: [
+                "On-device inference supports privacy-sensitive use cases.",
+                "Latency-sensitive features benefit from local processing."
+              ]
+            }
+          ],
+          details: [
+            "Mature teams now evaluate model quality with task-specific benchmarks.",
+            "Platform choices are increasingly driven by operational reliability.",
+            "Inference cost optimization is part of product planning cycles.",
+            "Security reviews now include prompt abuse and data leakage risks.",
+            "Developers are consolidating tooling to reduce integration overhead.",
+            "Most organizations pilot small, then scale only proven workflows."
+          ],
+          link: "https://www.reuters.com/technology/"
+        },
+        "Business news": {
+          title: "Business News",
+          bullets: [
+            {
+              headline: "Resilience beats pure efficiency",
+              lines: [
+                "Firms are diversifying suppliers by geography.",
+                "Scenario planning now informs procurement decisions."
+              ]
+            },
+            {
+              headline: "Capital discipline remains tight",
+              lines: [
+                "Boards prioritize predictable cash conversion.",
+                "Projects face stronger ROI thresholds."
+              ]
+            },
+            {
+              headline: "Automation targets margins",
+              lines: [
+                "Teams automate repetitive finance and ops tasks.",
+                "Savings are reinvested into strategic growth."
+              ]
+            }
+          ],
+          details: [
+            "Operating models are being redesigned around demand volatility.",
+            "Leadership teams increasingly track margin quality, not only topline.",
+            "Digital transformation spend now requires milestone-based accountability.",
+            "Cross-functional planning is replacing siloed quarterly forecasting.",
+            "Talent investment is shifting toward analytics and AI-enabled roles.",
+            "Investors reward predictable execution over speculative expansion."
+          ],
+          link: "https://www.reuters.com/business/"
+        },
+        "Politics": {
+          title: "Politics",
+          bullets: [
+            {
+              headline: "Economic policy dominates narratives",
+              lines: [
+                "Inflation and wages remain central voter concerns.",
+                "Labor market signals influence policy framing."
+              ]
+            },
+            {
+              headline: "Digital governance gains urgency",
+              lines: [
+                "Data rules and platform accountability are expanding.",
+                "Cyber policy is now a mainstream agenda item."
+              ]
+            },
+            {
+              headline: "Regional outcomes shape national agendas",
+              lines: [
+                "Local races influence coalition priorities.",
+                "Policy sequencing often changes after state-level shifts."
+              ]
+            }
+          ],
+          details: [
+            "Legislative timing can materially affect investment confidence.",
+            "Public sentiment trends increasingly propagate through digital channels.",
+            "Issue salience changes quickly during economic uncertainty.",
+            "Coalition dynamics can accelerate or stall reform packages.",
+            "Regulatory interpretation often matters as much as statutory text.",
+            "Cross-border policy differences create uneven compliance burdens."
+          ],
+          link: "https://www.bbc.com/news/politics"
+        },
+        "Science": {
+          title: "Science",
+          bullets: [
+            {
+              headline: "Climate research is becoming more applied",
+              lines: [
+                "Field data improves adaptation planning.",
+                "Models are tuned for local decision contexts."
+              ]
+            },
+            {
+              headline: "Biotech diagnostics advance steadily",
+              lines: [
+                "Early detection tools are improving sensitivity.",
+                "Pilot programs test real-world reliability."
+              ]
+            },
+            {
+              headline: "Open data supports reproducibility",
+              lines: [
+                "Shared datasets reduce duplicate effort.",
+                "Cross-lab validation improves confidence."
+              ]
+            }
+          ],
+          details: [
+            "Interdisciplinary teams are accelerating translation from research to practice.",
+            "Better instrumentation improves measurement quality in complex environments.",
+            "Preprint and peer-review cycles coexist in faster discovery pipelines.",
+            "Replication studies are gaining visibility in high-impact domains.",
+            "Public-private partnerships are funding mission-oriented science agendas.",
+            "Data governance quality increasingly determines collaboration success."
+          ],
+          link: "https://www.nature.com/news"
+        },
+        "Economics": {
+          title: "Economics",
+          bullets: [
+            {
+              headline: "Inflation persistence drives central bank caution",
+              lines: [
+                "Policy paths depend on core price trends.",
+                "Forward guidance remains data dependent."
+              ]
+            },
+            {
+              headline: "Labor markets remain a policy anchor",
+              lines: [
+                "Wage growth affects demand projections.",
+                "Employment stability shapes rate expectations."
+              ]
+            },
+            {
+              headline: "Energy still influences growth outlooks",
+              lines: [
+                "Input costs affect industry profitability.",
+                "Price shocks alter consumption patterns."
+              ]
+            }
+          ],
+          details: [
+            "Rate-sensitive sectors respond first to monetary tightening or easing.",
+            "Trade flows and exchange rates amplify external macro pressures.",
+            "Fiscal posture can offset or reinforce monetary policy direction.",
+            "Credit conditions often reveal stress before broad economic indicators.",
+            "Household balance sheets influence resilience through slower cycles.",
+            "Business confidence metrics can lead investment behavior shifts."
+          ],
+          link: "https://www.imf.org/en/News"
+        },
+        "Personal finance": {
+          title: "Personal Finance",
+          bullets: [
+            {
+              headline: "Automation improves saving consistency",
+              lines: [
+                "Rules-based transfers reduce decision fatigue.",
+                "Small recurring contributions compound over time."
+              ]
+            },
+            {
+              headline: "Expense visibility improves control",
+              lines: [
+                "Category tracking reveals avoidable leaks.",
+                "Monthly reviews enable faster adjustments."
+              ]
+            },
+            {
+              headline: "Diversification protects downside",
+              lines: [
+                "Balanced exposure reduces concentration risk.",
+                "Asset mix should match time horizon."
+              ]
+            }
+          ],
+          details: [
+            "Emergency funds protect long-term plans during short-term shocks.",
+            "Debt prioritization can improve cash flow and financial flexibility.",
+            "Insurance coverage is a critical but overlooked risk-control layer.",
+            "Goal-based investing helps align strategy with actual life outcomes.",
+            "Rebalancing discipline can stabilize risk exposure over time.",
+            "Behavioral consistency often matters more than perfect timing."
+          ],
+          link: "https://www.investor.gov/"
+        },
+        "AI": {
+          title: "AI",
+          bullets: [
+            {
+              headline: "Production AI requires measurable outcomes",
+              lines: [
+                "Teams define task-level success metrics first.",
+                "Pilots scale only after repeatable gains."
+              ]
+            },
+            {
+              headline: "Evaluation frameworks are now standard",
+              lines: [
+                "Benchmarks test quality and reliability together.",
+                "Monitoring catches model drift over time."
+              ]
+            },
+            {
+              headline: "Infrastructure efficiency matters more",
+              lines: [
+                "Latency and inference cost affect product viability.",
+                "Model choice is increasingly workload-specific."
+              ]
+            }
+          ],
+          details: [
+            "Governance now includes data lineage and access controls by default.",
+            "Prompt design is being treated as a repeatable engineering discipline.",
+            "Human-in-the-loop checkpoints remain common for higher-risk tasks.",
+            "Hybrid approaches combine deterministic logic with model reasoning.",
+            "Model routing helps balance quality, cost, and response speed.",
+            "Observability tools are becoming mandatory in production AI stacks."
+          ],
+          link: "https://ai.googleblog.com/"
+        },
+        "M&A": {
+          title: "M&A",
+          bullets: [
+            {
+              headline: "Mega-deals are back in boardroom discussions",
+              lines: [
+                "Advisory firms report a pickup in large-cap transaction mandates.",
+                "Financing terms remain selective outside top-tier assets."
+              ]
+            },
+            {
+              headline: "Strategic buyers are targeting capability gaps",
+              lines: [
+                "Acquirers are prioritizing platforms that accelerate time to market.",
+                "Bolt-on acquisitions are preferred over high-risk transformational bets."
+              ]
+            },
+            {
+              headline: "Private equity exits are becoming more disciplined",
+              lines: [
+                "Sponsors are waiting for valuation clarity before broad sell-downs.",
+                "Secondary transactions are rising where IPO windows stay uneven."
+              ]
+            }
+          ],
+          details: [
+            "Advisory pipelines are improving, but completion risk still depends on debt market depth.",
+            "Boards are modeling integration complexity much earlier than in prior cycles.",
+            "Cross-border approvals continue to be a decisive variable in large deals.",
+            "Sector specialists expect software, industrial automation, and healthcare to stay active.",
+            "Valuation spreads between premium and average assets remain historically wide.",
+            "The next signal to watch is whether financing terms loosen for mid-market sponsors."
+          ],
+          link: "https://www.reuters.com/markets/deals/"
+        },
+        "CEOs": {
+          title: "CEOs",
+          bullets: [
+            {
+              headline: "CEO messaging is shifting from growth at all costs",
+              lines: [
+                "Leadership letters now emphasize cash efficiency and execution quality.",
+                "Hiring plans are becoming more role-selective across functions."
+              ]
+            },
+            {
+              headline: "AI strategy is becoming a CEO-level operating agenda",
+              lines: [
+                "Executives are moving from pilot announcements to deployment scorecards.",
+                "Board conversations now include model risk and governance cadence."
+              ]
+            },
+            {
+              headline: "Capital allocation is under sharper investor scrutiny",
+              lines: [
+                "Buybacks, capex, and M&A are being weighed against margin stability.",
+                "Guidance credibility is becoming a key valuation driver."
+              ]
+            }
+          ],
+          details: [
+            "Investors are rewarding consistency between CEO commentary and quarterly execution.",
+            "Narratives built on productivity gains now require measurable evidence.",
+            "More management teams are separating long-cycle bets from near-term commitments.",
+            "Restructuring decisions are being framed around durability, not headline optics.",
+            "Compensation structures are increasingly tied to cash conversion and returns.",
+            "Watch whether CEO turnover rises if macro conditions stay mixed."
+          ],
+          link: "https://www.cnbc.com/world/?region=world"
+        },
+        "Earnings": {
+          title: "Earnings",
+          bullets: [
+            {
+              headline: "Guidance quality is becoming more important than beats",
+              lines: [
+                "Analysts are discounting one-off upside and focusing on repeatability.",
+                "Forward commentary now carries more valuation impact than reported EPS."
+              ]
+            },
+            {
+              headline: "Margin resilience remains uneven across sectors",
+              lines: [
+                "Input costs and pricing power are diverging by industry structure.",
+                "Operating leverage is helping firms with disciplined cost bases."
+              ]
+            },
+            {
+              headline: "Currency and financing effects are back in focus",
+              lines: [
+                "Cross-border companies are flagging FX as a recurring swing factor.",
+                "Interest expense trends are pressuring highly levered balance sheets."
+              ]
+            }
+          ],
+          details: [
+            "The market is now punishing weak guidance more quickly than in prior cycles.",
+            "Earnings calls are spending more time on demand quality and churn behavior.",
+            "Sector dispersion is widening as cost structures reset at different speeds.",
+            "Consensus revisions are clustering around a smaller group of outperformers.",
+            "Expect greater volatility around results with unclear demand visibility.",
+            "Next watchpoint: commentary on pricing durability versus volume trade-offs."
+          ],
+          link: "https://www.reuters.com/business/"
+        },
+        "Stock markets": {
+          title: "Stock Markets",
+          bullets: [
+            {
+              headline: "Index performance is being driven by concentration risk",
+              lines: [
+                "A small set of large-cap names continues to shape broad benchmarks.",
+                "Breadth remains the key check on how durable rallies are."
+              ]
+            },
+            {
+              headline: "Rate expectations are still the main volatility trigger",
+              lines: [
+                "Macro data surprises are quickly repricing equity multiples.",
+                "Duration-sensitive sectors move first when policy expectations shift."
+              ]
+            },
+            {
+              headline: "Positioning is becoming more tactical",
+              lines: [
+                "Investors are rotating faster between defensives and cyclicals.",
+                "Liquidity conditions are amplifying short-term moves."
+              ]
+            }
+          ],
+          details: [
+            "Market leadership is narrow enough that single-stock earnings can move indices.",
+            "Options flows are increasingly influencing intraday index behavior.",
+            "Cross-asset signals from bonds and FX are driving faster equity repricing.",
+            "Portfolio managers are keeping higher optionality under uncertain macro paths.",
+            "Valuation dispersion remains elevated across sectors and styles.",
+            "Watch breadth and credit spreads for early signs of regime change."
+          ],
+          link: "https://www.reuters.com/markets/"
+        }
+      };
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch {
+          localStorage.removeItem(STORAGE_KEY);
+          return null;
+        }
+      }
+
+      function savePrefs(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      async function submitPreferences(data) {
+        const response = await fetch(API_BASE_URL + "/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+
+        let payload = null;
+        try {
+          payload = await response.json();
+        } catch {
+          payload = null;
+        }
+
+        if (!response.ok) {
+          const message = payload && payload.error ? payload.error : "Failed to send email. Please try again.";
+          throw new Error(message);
+        }
+
+        return payload || { ok: true, emailSent: false };
+      }
+
+      function readingPlan(readingTime) {
+        if (readingTime === "5 minutes") return { maxCategories: 2, maxItemsPerCategory: 2 };
+        if (readingTime === "10 minutes") return { maxCategories: 4, maxItemsPerCategory: 3 };
+        return { maxCategories: 5, maxItemsPerCategory: 4 };
+      }
+
+      function categoryMeta(category) {
+        const map = {
+          "Business news": { icon: "💼", badge: "Business", bigIdea: "Leadership teams are reallocating capital under tighter financing conditions." },
+          "Tech news": { icon: "🧠", badge: "Tech", bigIdea: "Execution quality now matters more than launch theatrics in the tech race." },
+          "M&A": { icon: "🤝", badge: "Deals", bigIdea: "Transaction appetite is returning, but financing quality is separating winners from wait-and-see buyers." },
+          "CEOs": { icon: "🧭", badge: "Leadership", bigIdea: "CEO strategy is moving toward measurable execution, capital discipline, and defensible AI adoption." },
+          "Earnings": { icon: "📊", badge: "Results", bigIdea: "Guidance credibility and margin durability now drive more valuation than one-quarter beats." },
+          "Stock markets": { icon: "📈", badge: "Markets", bigIdea: "Index direction is increasingly tied to rate expectations, concentration risk, and market breadth." },
+          "Politics": { icon: "🏛️", badge: "Policy", bigIdea: "Policy sequencing and enforcement are now as important as policy intent." },
+          "Science": { icon: "🔬", badge: "Science", bigIdea: "The strongest science stories now include clear pathways to practical application." },
+          "Economics": { icon: "📈", badge: "Macro", bigIdea: "Rates, inflation, and labor data continue to steer high-level decision-making." },
+          "Personal finance": { icon: "💳", badge: "Money", bigIdea: "Household resilience depends on debt costs, savings consistency, and allocation choices." },
+          "AI": { icon: "🤖", badge: "AI", bigIdea: "AI is shifting from experimentation to infrastructure choices with real trade-offs." }
+        };
+        return map[category] || { icon: "🗞️", badge: "Briefing", bigIdea: "Key developments are converging across markets, policy, and society." };
+      }
+
+      function buildTopicCard(topicKey, idx, itemLimit) {
+        const topic = topicLibrary[topicKey];
+        if (!topic) return "";
+        const meta = categoryMeta(topicKey);
+        const items = topic.bullets.slice(0, itemLimit);
+
+        const cards = items.map((bullet, itemIdx) => {
+          const background = topic.details[itemIdx] || topic.details[0] || "Background context is evolving with additional reporting.";
+          const implication = topic.details[itemIdx + 1] || topic.details[1] || "Implication: Track follow-through indicators before calling this a trend.";
+
+          return `
+            <div class="news-card">
+              <h4>${escapeHtml(bullet.headline)}</h4>
+              <p class="news-meta">Source brief • Current coverage • ~1 min read</p>
+              <p class="news-line"><strong>What happened:</strong> ${escapeHtml(bullet.lines[0] || "")}</p>
+              <p class="news-line"><strong>Why it matters:</strong> ${escapeHtml(bullet.lines[1] || "")}</p>
+              <p class="news-line"><strong>Watch next:</strong> ${escapeHtml(topic.details[itemIdx + 2] || "Whether this develops into sustained follow-through over the next few weeks.")}</p>
+              <p class="news-line"><strong>Background:</strong> ${escapeHtml(background)}</p>
+              <p class="news-line"><strong>Implication:</strong> ${escapeHtml(implication)}</p>
+              <div class="news-actions">
+                <a class="go-deeper-link" href="${escapeAttr(topic.link)}" target="_blank" rel="noreferrer">Go deeper</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <section class="digest-section">
+            <div><span>${meta.icon}</span><span class="meta-badge">${meta.badge}</span></div>
+            <h3 style="margin:8px 0 4px;font-size:20px;line-height:1.3;">${escapeHtml(topic.title)}</h3>
+            <div class="big-idea"><strong>Big idea:</strong> ${escapeHtml(meta.bigIdea)}</div>
+            ${cards}
+          </section>
+        `;
+      }
+
+      function renderEmailPreview(selectedCategories, readingTime) {
+        const chosen = (selectedCategories || []).filter((item) => topicLibrary[item]);
+        const fallback = ["Business news", "Tech news", "Stock markets"];
+        const plan = readingPlan(readingTime || "5 minutes");
+        const finalTopics = (chosen.length > 0 ? chosen : fallback).slice(0, plan.maxCategories);
+        previewPane.innerHTML = `
+          <h3 class="preview-title">Email preview</h3>
+          <p class="preview-sub">Premium briefing layout with article framing and action-oriented takeaways.</p>
+          ${finalTopics.map((topicKey, idx) => buildTopicCard(topicKey, idx, plan.maxItemsPerCategory)).join("")}
+        `;
+      }
+
+      function renderConfirmation(data, status) {
+        const specificDaysHtml = data.frequency === "Specific days"
+          ? `<dt>Specific days</dt><dd>${(data.specificDays || []).join(", ")}</dd>`
+          : "";
+        const isRealSend = status && status.sent;
+        const statusMessage = status
+          ? (isRealSend
+              ? "Confirmation: your first email was sent successfully."
+              : "Preferences saved. Your learning feed is scheduled, but immediate email was not sent.")
+          : "";
+        const providerIdLine = status && status.providerMessageId
+          ? `<div class="notice" style="margin-top:8px;border-color:#dbeafe;background:#eff6ff;color:#1e3a8a;">Provider message id: ${escapeHtml(status.providerMessageId)}</div>`
+          : "";
+        const statusStyle = isRealSend
+          ? "margin-top:8px;border-color:#86efac;background:#f0fdf4;color:#166534;"
+          : "margin-top:8px;border-color:#fde68a;background:#fffbeb;color:#92400e;";
+        leftPane.innerHTML = `
+          <section class="card accent-panel">
+            <h2 style="margin:0 0 12px;font-size:22px;">You're set. Your learning feed will arrive based on your schedule.</h2>
+            <dl>
+              <dt>Email</dt><dd>${escapeHtml(data.email)}</dd>
+              <dt>Frequency</dt><dd>${escapeHtml(data.frequency)}</dd>
+              ${specificDaysHtml}
+              <dt>Categories</dt><dd>${escapeHtml((data.categories || []).join(", "))}</dd>
+              <dt>Reading time</dt><dd>${escapeHtml(data.readingTime || "5 minutes")}</dd>
+              <dt>Preferred delivery time</dt><dd>${escapeHtml(data.preferredTime || "08:00")}</dd>
+              <dt>First email</dt><dd>${data.sendImmediately ? "Send immediately" : "Start on schedule"}</dd>
+            </dl>
+            <div class="notice">
+              Backend status: ${status && status.connected ? "Connected to API" : "Not connected"}
+            </div>
+            ${statusMessage ? `<div class="notice" style="${statusStyle}">${escapeHtml(statusMessage)}</div>` : ""}
+            ${providerIdLine}
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline btn-accent" id="homeBtn">Go to home</button>
+              <button class="btn btn-outline" id="editBtn">Edit preferences</button>
+            </div>
+          </section>
+        `;
+        document.getElementById("editBtn").addEventListener("click", renderForm);
+        document.getElementById("homeBtn").addEventListener("click", function () {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          renderForm();
+        });
+        renderEmailPreview(data.categories || [], data.readingTime || "5 minutes");
+      }
+
+      function renderDraftPreview(data) {
+        const specificDaysHtml = data.frequency === "Specific days"
+          ? `<dt>Specific days</dt><dd>${(data.specificDays || []).join(", ")}</dd>`
+          : "";
+        leftPane.innerHTML = `
+          <section class="card accent-panel">
+            <h2 style="margin:0 0 12px;font-size:22px;">Preview your learning feed setup</h2>
+            <dl>
+              <dt>Email</dt><dd>${escapeHtml(data.email)}</dd>
+              <dt>Frequency</dt><dd>${escapeHtml(data.frequency)}</dd>
+              ${specificDaysHtml}
+              <dt>Categories</dt><dd>${escapeHtml((data.categories || []).join(", "))}</dd>
+              <dt>Reading time</dt><dd>${escapeHtml(data.readingTime || "5 minutes")}</dd>
+              <dt>Preferred delivery time</dt><dd>${escapeHtml(data.preferredTime || "08:00")}</dd>
+              <dt>First email</dt><dd>${data.sendImmediately ? "Send immediately" : "Start on schedule"}</dd>
+            </dl>
+            <div class="notice">
+              This will call your backend API. Real send happens only if the server is running and configured.
+            </div>
+            <p class="error" id="submitErr"></p>
+            <div class="btn-row">
+              <button class="btn btn-outline" id="backToEditBtn">Back to edit</button>
+              <button class="btn" id="letsGoBtn">Let's go</button>
+            </div>
+          </section>
+        `;
+        document.getElementById("backToEditBtn").addEventListener("click", renderForm);
+        document.getElementById("letsGoBtn").addEventListener("click", async function () {
+          const letsGoBtn = document.getElementById("letsGoBtn");
+          const submitErr = document.getElementById("submitErr");
+          letsGoBtn.disabled = true;
+          letsGoBtn.textContent = "Sending...";
+          submitErr.textContent = "";
+
+          try {
+            const result = await submitPreferences(data);
+            savePrefs(data);
+            renderConfirmation(data, {
+              connected: true,
+              sent: Boolean(result && result.emailSent),
+              providerMessageId: result && result.providerMessageId ? result.providerMessageId : "",
+            });
+          } catch (error) {
+            letsGoBtn.disabled = false;
+            letsGoBtn.textContent = "Let's go";
+            submitErr.textContent = error instanceof Error ? error.message : "Unexpected error while sending.";
+          }
+        });
+        renderEmailPreview(data.categories || [], data.readingTime || "5 minutes");
+      }
+
+      function renderForm() {
+        const stored = loadPrefs() || {
+          email: "",
+          frequency: "",
+          specificDays: [],
+          categories: [],
+          readingTime: "5 minutes",
+          preferredTime: "08:00",
+          sendImmediately: false
+        };
+
+        leftPane.innerHTML = `
+          <form class="card" id="signupForm" novalidate>
+            <label class="label" for="email">Email address</label>
+            <input class="input" id="email" type="email" placeholder="you@example.com" value="${escapeAttr(stored.email || "")}" />
+            <p class="error" id="emailErr"></p>
+
+            <div style="margin-top:14px;">
+              <span class="label">Frequency</span>
+              <div class="group-grid two">
+                ${frequencies.map((f) => `
+                  <label class="choice">
+                    <input type="radio" name="frequency" value="${f}" ${stored.frequency === f ? "checked" : ""} />
+                    ${f}
+                  </label>`).join("")}
+              </div>
+              <p class="error" id="frequencyErr"></p>
+            </div>
+
+            <div class="days-wrap" id="daysWrap" style="display:${stored.frequency === "Specific days" ? "block" : "none"};">
+              <div class="label" style="margin-bottom:4px;">Pick days</div>
+              <div class="days-grid">
+                ${days.map((d) => `
+                  <label class="choice">
+                    <input type="checkbox" name="days" value="${d}" ${(stored.specificDays || []).includes(d) ? "checked" : ""} />
+                    ${d}
+                  </label>`).join("")}
+              </div>
+              <p class="error" id="daysErr"></p>
+            </div>
+
+            <div style="margin-top:14px;">
+              <span class="label">Categories</span>
+              <p class="helper">Choose one or more topics for your learning feed. Categories are grouped and listed alphabetically.</p>
+              <div>
+                ${Object.entries(categorizedOptions).map(([group, items]) => `
+                  <fieldset class="category-group">
+                    <legend class="category-group-title">${group}</legend>
+                    <div class="group-grid two">
+                      ${items.map((c) => `
+                        <label class="choice">
+                          <input type="checkbox" name="categories" value="${c}" ${(stored.categories || []).includes(c) ? "checked" : ""} />
+                          ${c}
+                        </label>`).join("")}
+                    </div>
+                  </fieldset>
+                `).join("")}
+              </div>
+              <p class="error" id="categoriesErr"></p>
+            </div>
+
+            <div style="margin-top:14px;">
+              <span class="label">Reading time (optional)</span>
+              <p class="helper">Default: 5 minutes if you skip this.</p>
+              <div class="group-grid three">
+                ${readingTimes.map((t) => `
+                  <label class="choice">
+                    <input type="radio" name="readingTime" value="${t}" ${(stored.readingTime || "5 minutes") === t ? "checked" : ""} />
+                    ${t}
+                  </label>`).join("")}
+              </div>
+            </div>
+
+            <div style="margin-top:14px;">
+              <span class="label">Delivery preference</span>
+              <label class="choice">
+                <input type="checkbox" name="sendImmediately" ${stored.sendImmediately ? "checked" : ""} />
+                Send me my first learning email immediately
+              </label>
+            </div>
+
+            <div style="margin-top:14px;">
+              <label class="label" for="preferredTime">Preferred time for future emails</label>
+              <p class="helper">Choose your local time for recurring digest delivery.</p>
+              <input class="input" id="preferredTime" type="time" value="${escapeAttr(stored.preferredTime || "08:00")}" />
+              <p class="error" id="preferredTimeErr"></p>
+            </div>
+
+            <button class="btn" type="submit">Preview my feed</button>
+          </form>
+        `;
+
+        const form = document.getElementById("signupForm");
+        const daysWrap = document.getElementById("daysWrap");
+
+        form.addEventListener("change", function (e) {
+          if (e.target && e.target.name === "frequency") {
+            daysWrap.style.display = e.target.value === "Specific days" ? "block" : "none";
+          }
+          const liveData = getFormData();
+          renderEmailPreview(liveData.categories || [], liveData.readingTime || "5 minutes");
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          clearErrors();
+          const data = getFormData();
+          const errors = validate(data);
+          if (Object.keys(errors).length) {
+            showErrors(errors);
+            return;
+          }
+          renderDraftPreview(data);
+        });
+        renderEmailPreview(stored.categories || [], stored.readingTime || "5 minutes");
+      }
+
+      function getFormData() {
+        const email = document.getElementById("email").value.trim();
+        const frequencyInput = document.querySelector("input[name='frequency']:checked");
+        const readingInput = document.querySelector("input[name='readingTime']:checked");
+        const categoriesChecked = Array.from(document.querySelectorAll("input[name='categories']:checked")).map((el) => el.value);
+        const daysChecked = Array.from(document.querySelectorAll("input[name='days']:checked")).map((el) => el.value);
+        const sendImmediatelyInput = document.querySelector("input[name='sendImmediately']");
+        const preferredTimeInput = document.getElementById("preferredTime");
+
+        return {
+          email: email,
+          frequency: frequencyInput ? frequencyInput.value : "",
+          specificDays: daysChecked,
+          categories: categoriesChecked,
+          readingTime: readingInput ? readingInput.value : "5 minutes",
+          preferredTime: preferredTimeInput && preferredTimeInput.value ? preferredTimeInput.value : "08:00",
+          sendImmediately: Boolean(sendImmediatelyInput && sendImmediatelyInput.checked)
+        };
+      }
+
+      function validate(data) {
+        const errors = {};
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+        if (!emailOk) errors.email = "Please enter a valid email address.";
+        if (!data.frequency) errors.frequency = "Please select a frequency.";
+        if (data.frequency === "Specific days" && data.specificDays.length === 0) {
+          errors.days = "Pick at least one day.";
+        }
+        if (data.categories.length === 0) errors.categories = "Select at least one category.";
+        if (!data.preferredTime) errors.preferredTime = "Please select a preferred delivery time.";
+        return errors;
+      }
+
+      function clearErrors() {
+        ["emailErr", "frequencyErr", "daysErr", "categoriesErr", "preferredTimeErr"].forEach(function (id) {
+          document.getElementById(id).textContent = "";
+        });
+      }
+
+      function showErrors(errors) {
+        if (errors.email) document.getElementById("emailErr").textContent = errors.email;
+        if (errors.frequency) document.getElementById("frequencyErr").textContent = errors.frequency;
+        if (errors.days) document.getElementById("daysErr").textContent = errors.days;
+        if (errors.categories) document.getElementById("categoriesErr").textContent = errors.categories;
+        if (errors.preferredTime) document.getElementById("preferredTimeErr").textContent = errors.preferredTime;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+      function escapeAttr(str) {
+        return escapeHtml(str).replaceAll("`", "&#96;");
+      }
+
+      renderForm();
+    })();
+  </script>
+</body>
+</html>
